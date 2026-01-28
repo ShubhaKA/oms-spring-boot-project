@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="UTF-8">
+    <title>Products - OMS</title>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Navbar -->
+<div class="navbar">
+    <div class="title">OMS</div>
+    <div class="links">
+        <button onclick="goProducts()">Products</button>
+        <button onclick="goMyOrders()">My Orders</button>
+        <button onclick="goCart()">Cart</button>
+        <button onclick="logout()">Logout</button>
+    </div>
+</div>
+
+<div class="container">
+    <h2>Available Products</h2>
+
+    <div id="productsList"></div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/products.js"></script>
+</body>
+</html>

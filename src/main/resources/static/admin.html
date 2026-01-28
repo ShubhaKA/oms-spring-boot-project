@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="navbar">
+    <div class="title">OMS Admin Dashboard</div>
+    <div class="links">
+        <button onclick="logout()">Logout</button>
+    </div>
+</div>
+
+<div class="container">
+
+    <!-- Dashboard Stats -->
+    <div class="stats">
+        <div class="stat-box">Total Orders<br><b id="totalOrders">0</b></div>
+        <div class="stat-box">Online Orders<br><b id="onlineOrders">0</b></div>
+        <div class="stat-box">COD Orders<br><b id="offlineOrders">0</b></div>
+<!--         <div class="stat-box">Revenue<br>₹<b id="totalRevenue">0</b></div> -->
+    </div>
+
+    <!-- Filters -->
+    <div style="margin-bottom:15px;">
+        <button onclick="loadAllOrders()">All Orders</button>
+        <button onclick="loadOnlineOrders()">Online Orders</button>
+        <button onclick="loadOfflineOrders()">Offline Orders</button>
+        <button onclick="goManageProducts()">Manage Products</button>
+    </div>
+
+    <h3 id="ordersTitle">All Orders</h3>
+
+    <div id="ordersList"></div>
+
+</div>
+
+<!-- Invoice Modal -->
+<div id="invoiceModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:1000;">
+    <div style="background:white; width:700px; margin:50px auto; padding:20px; border-radius:6px; position:relative;">
+
+        <h2>Invoice</h2>
+
+        <div id="invoiceContent">
+            Loading invoice...
+        </div>
+
+        <div style="margin-top:20px; text-align:right;">
+            <button class="secondary" onclick="closeInvoiceModal()">Close</button>
+            <button class="success" onclick="printInvoice()">Print</button>
+        </div>
+    </div>
+</div>
+
+<!-- Shipment Update Modal -->
+<div id="shipmentModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:1000;">
+    <div style="background:white; width:500px; margin:100px auto; padding:20px; border-radius:6px;">
+
+        <h2>Update Shipment Status</h2>
+
+        <p><b>Order ID:</b> <span id="shipOrderId"></span></p>
+
+        <label><b>Select New Status:</b></label><br><br>
+
+        <select id="shipmentStatusSelect" style="width:100%; padding:8px;">
+            <option value="PACKED">PACKED</option>
+            <option value="SHIPPED">SHIPPED</option>
+            <option value="OUT_FOR_DELIVERY">OUT FOR DELIVERY</option>
+            <option value="DELIVERED">DELIVERED</option>
+        </select>
+
+        <div style="margin-top:20px; text-align:right;">
+            <button class="secondary" onclick="closeShipmentModal()">Cancel</button>
+            <button class="success" onclick="saveShipmentStatus()">Save</button>
+        </div>
+    </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

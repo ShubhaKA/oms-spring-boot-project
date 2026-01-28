@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>My Cart</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="container" style="width: 800px;">
+    <h2>My Cart</h2>
+
+    <div id="cartItems"></div>
+
+    <h3 id="total"></h3>
+
+    <button id="confirmBtn" class="success" onclick="confirmOrder()">Confirm Order</button>
+    <br><br>
+    <button onclick="goBack()">Back to Products</button>
+</div>
+
+<!-- ================= PAYMENT CHOICE MODAL ================= -->
+<div id="paymentModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:1000;">
+    <div style="background:white; width:400px; margin:150px auto; padding:20px; border-radius:6px;">
+        <h3>Choose Payment Method</h3>
+
+        <label>
+            <input type="radio" name="payMethod" value="online"> Online Payment
+        </label><br><br>
+
+        <label>
+            <input type="radio" name="payMethod" value="offline"> Cash On Delivery
+        </label><br><br>
+
+        <div style="text-align:right;">
+            <button class="success" onclick="continuePayment()">Continue</button>
+            <button class="secondary" onclick="closePaymentModal()">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<!-- ================= ADDRESS MODAL ================= -->
+<div id="addressModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:1000;">
+    <div style="background:white; width:400px; margin:150px auto; padding:20px; border-radius:6px;">
+        <h3>Enter Delivery Address</h3>
+
+        <textarea id="deliveryAddress" rows="4" style="width:100%; padding:8px;" placeholder="Enter full delivery address..."></textarea>
+        <br><br>
+
+        <div style="text-align:right;">
+            <button class="success" onclick="placeFinalOrder()">Place Order</button>
+            <button class="secondary" onclick="closeAddressModal()">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<!-- ================= ONLINE PAYMENT MODAL ================= -->
+<div id="onlineModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:1000;">
+    <div style="background:white; width:400px; margin:150px auto; padding:20px; border-radius:6px; text-align:center;">
+        <h3>Dummy Payment</h3>
+
+        <p id="payAmount"></p>
+
+        <div>
+            <button class="success" onclick="payNow()">Pay Now</button>
+            <button class="secondary" onclick="closeOnlineModal()">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<!-- ================= USE SAVED ADDRESS MODAL ================= -->
+<div id="useAddressModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:2000;">
+    <div style="background:white; width:420px; margin:150px auto; padding:20px; border-radius:8px;">
+        <h3>Use this delivery address?</h3>
+
+        <div id="savedAddressBox" style="background:#f5f5f5; padding:10px; border-radius:6px; margin:10px 0;"></div>
+
+        <div style="text-align:right;">
+            <button class="success" onclick="useSavedAddress()">Use This</button>
+            <button class="secondary" onclick="changeAddress()">Change Address</button>
+        </div>
+    </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/cart.js"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="UTF-8">
+    <title>Invoice</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .invoice-box {
+            border: 1px solid #ccc;
+            padding: 20px;
+            margin: 20px;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+        }
+        .row {
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container" style="width: 800px;">
+    <h2>Invoice</h2>
+
+    <div id="invoiceBox" class="invoice-box">
+        Loading invoice...
+    </div>
+
+    <br>
+    <button onclick="goBack()">Back to My Orders</button>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/invoice.js"></script>
+</body>
+</html>
